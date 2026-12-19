@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{C as e,M as t,T as n,d as r,g as i,p as a}from"#entry";import{n as o,t as s}from"./CpB-nRa7.js";var c={},l={class:`container`},u={class:`site-footer`},d={class:`container`},f=s(c,[[`render`,function(s,c){return e(),a(`div`,null,[i(o),r(`main`,l,[n(s.$slots,`default`)]),r(`footer`,u,[r(`div`,d,` © `+t(new Date().getFullYear())+` Fatia Oktaviani · Dibuat dengan Nuxt.js `,1)])])}]]);export{f as default};
