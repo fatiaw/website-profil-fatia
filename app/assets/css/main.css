@@ -116,25 +116,31 @@ body {
 .sky-star { animation: sky-twinkle 3.4s ease-in-out infinite alternate; }
 @keyframes sky-twinkle { from { opacity: .25; } to { opacity: 1; } }
 
-/* Orbit rancangan di kanan hero: berputar sangat pelan */
+/* Orbit rancangan di kanan hero: berputar kelihatan, arah bergantian */
 .orbit-rings { overflow: visible; }
-.orbit-rings .orbit-spin {
+.orbit-rings .orbit-ring {
   transform-origin: 320px 260px;
-  animation: orbit-spin 110s linear infinite;
+  animation: orbit-spin 40s linear infinite;
 }
+.orbit-rings .orbit-ring-mid {
+  animation-duration: 30s;
+  animation-direction: reverse;
+}
+.orbit-rings .orbit-ring-inner { animation-duration: 24s; }
 .orbit-rings .orbit-ellipse {
   transform-origin: 320px 260px;
-  animation: orbit-sway 16s ease-in-out infinite alternate;
+  animation: orbit-sway 9s ease-in-out infinite alternate;
 }
 @keyframes orbit-spin { to { transform: rotate(360deg); } }
 @keyframes orbit-sway {
-  from { transform: rotate(-2.5deg); }
-  to { transform: rotate(2.5deg); }
+  from { transform: rotate(-4deg); }
+  to { transform: rotate(4deg); }
 }
 /* Meteor garis runcing lavender: pendar halus, tanpa bola kepala */
 .sky-meteor { filter: drop-shadow(0 0 7px rgba(216, 191, 232, .85)); }
 @media (prefers-reduced-motion: reduce) {
-  .sky-star, .orbit-rings .orbit-spin, .orbit-rings .orbit-ellipse { animation: none; }
+  .sky-star, .orbit-rings .orbit-ring, .orbit-rings .orbit-ellipse { animation: none; }
+  .orbit-rings .orbit-planet { display: none; }
   .sky-meteor { display: none; }
 }
 
