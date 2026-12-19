@@ -1,11 +1,11 @@
 :root {
-  --bg: #F7F3EC;
+  --bg: #f7f8fb;
   --surface: #ffffff;
-  --text: #3A2A1E;
-  --muted: #7A6A5C;
-  --accent: #7B3F2A;
-  --accent-soft: #E3EBDD;
-  --border: #DCCDBB;
+  --text: #17233b;
+  --muted: #5b6b82;
+  --accent: #2563eb;
+  --accent-soft: #e3ecfd;
+  --border: #e2e8f2;
   --radius: 16px;
 }
 
@@ -27,7 +27,7 @@ a:hover { text-decoration: underline; }
 /* Navigasi */
 .site-header {
   position: sticky; top: 0; z-index: 10;
-  background: rgba(247, 243, 236, 0.92);
+  background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border);
 }
@@ -59,7 +59,7 @@ h2 { font-size: 1.4rem; margin: 36px 0 14px; }
 .hero { display: flex; gap: 32px; align-items: center; flex-wrap: wrap; }
 .avatar {
   width: 148px; height: 148px; border-radius: 50%; flex: none;
-  background: linear-gradient(135deg, var(--accent), #44573F);
+  background: linear-gradient(135deg, var(--accent), #7c3aed);
   color: #fff; display: grid; place-items: center;
   font-size: 3rem; font-weight: 800;
 }
@@ -70,7 +70,7 @@ h2 { font-size: 1.4rem; margin: 36px 0 14px; }
   background: var(--accent); color: #fff; font-weight: 700;
 }
 .btn:hover { text-decoration: none; opacity: 0.9; }
-.btn.ghost { background: #44573F; color: #fff; border: 1.5px solid #44573F; }
+.btn.ghost { background: var(--surface); color: var(--accent); border: 1.5px solid var(--accent); }
 
 .grid {
   display: grid; gap: 18px; margin-top: 20px;
@@ -83,7 +83,7 @@ h2 { font-size: 1.4rem; margin: 36px 0 14px; }
 .card h3 { margin: 0 0 6px; font-size: 1.08rem; }
 .card p { margin: 0; color: var(--muted); font-size: 0.96rem; }
 .tag {
-  display: inline-block; background: var(--accent-soft); color: #44573F;
+  display: inline-block; background: var(--accent-soft); color: var(--accent);
   font-size: 0.78rem; font-weight: 700; padding: 3px 10px;
   border-radius: 999px; margin-bottom: 10px;
 }
@@ -97,11 +97,11 @@ h2 { font-size: 1.4rem; margin: 36px 0 14px; }
   padding: 18px 22px; margin-bottom: 14px;
 }
 .timeline h3 { margin: 0 0 4px; font-size: 1.05rem; }
-.timeline .meta { color: #44573F; font-weight: 700; font-size: 0.88rem; }
+.timeline .meta { color: var(--accent); font-weight: 700; font-size: 0.88rem; }
 .timeline p { margin: 6px 0 0; color: var(--muted); }
 
 .placeholder {
-  border: 1.5px dashed #A8BFA5; background: #FCFAF4; color: var(--muted);
+  border: 1.5px dashed #b6c4da; background: #fbfcfe; color: var(--muted);
   border-radius: var(--radius); padding: 20px 22px; margin-top: 18px;
 }
 
