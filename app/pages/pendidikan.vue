@@ -1,45 +1,48 @@
 <script setup>
 useHead({ title: 'Pendidikan — Fatia Oktaviani' })
+const skills = [
+  { title: 'Mobile Programming', desc: 'Flutter & Dart, pengembangan aplikasi Android.' },
+  { title: 'Sistem & Jaringan', desc: 'Konsep sistem komputer, jaringan, dan teknologi terkait.' },
+  { title: 'Diisi nanti', desc: 'Tambahkan mata kuliah favorit atau bidang minat lainnya di sini.' },
+]
 </script>
 
 <template>
-  <span class="eyebrow">Pendidikan</span>
-  <h1>Tentang Pendidikan</h1>
-  <p class="lead">
-    Riwayat pendidikan dan bidang yang saya pelajari.
-  </p>
+  <section class="mx-auto max-w-6xl px-5 pb-28 pt-36 sm:px-8">
+    <PageHeader
+      eyebrow="Pendidikan"
+      title="Tentang Pendidikan"
+      lead="Riwayat pendidikan dan bidang yang saya pelajari."
+    />
 
-  <ul class="timeline">
-    <li>
-      <span class="meta">Sedang berjalan</span>
-      <h3>S1 Sistem Komputer</h3>
-      <p>
+    <div class="reveal relative mt-16 border-l border-white/12 pl-8 sm:pl-12" style="transition-delay:.1s">
+      <span class="absolute -left-[7px] top-2 h-3.5 w-3.5 rounded-full bg-gradient-to-br from-mint-300 to-lav-300 ring-4 ring-night-950" />
+      <p class="text-xs font-semibold uppercase tracking-[0.24em] text-mint-300">Sedang berjalan</p>
+      <h2 class="mt-3 font-display text-2xl font-semibold text-white sm:text-3xl">S1 Sistem Komputer</h2>
+      <p class="mt-4 max-w-2xl leading-relaxed text-slate-300">
         Universitas Pamulang, Kampus Serang. Fokus belajar antara lain
         pemrograman mobile (Flutter &amp; Dart, Android), serta topik sistem
         dan jaringan komputer.
       </p>
-    </li>
-  </ul>
+    </div>
 
-  <div class="placeholder">
-    <strong>Diisi nanti:</strong> riwayat pendidikan sebelumnya (SMA/SMK dan
-    seterusnya), tahun masuk, prestasi, sertifikasi, atau pelatihan yang
-    pernah diikuti.
-  </div>
+    <div class="reveal mt-14 rounded-3xl border border-dashed border-white/20 bg-white/[0.03] p-8 text-[15px] leading-relaxed text-slate-400 backdrop-blur-md">
+      <strong class="text-slate-200">Diisi nanti:</strong> riwayat pendidikan sebelumnya (SMA/SMK dan
+      seterusnya), tahun masuk, prestasi, sertifikasi, atau pelatihan yang
+      pernah diikuti.
+    </div>
 
-  <h2>Keahlian yang dipelajari</h2>
-  <div class="grid">
-    <article class="card">
-      <h3>Mobile Programming</h3>
-      <p>Flutter &amp; Dart, pengembangan aplikasi Android.</p>
-    </article>
-    <article class="card">
-      <h3>Sistem &amp; Jaringan</h3>
-      <p>Konsep sistem komputer, jaringan, dan teknologi terkait.</p>
-    </article>
-    <article class="card">
-      <h3>Diisi nanti</h3>
-      <p>Tambahkan mata kuliah favorit atau bidang minat lainnya di sini.</p>
-    </article>
-  </div>
+    <h2 class="reveal mt-20 font-display text-3xl font-bold tracking-tight text-white">Keahlian yang dipelajari</h2>
+    <div class="mt-10 grid gap-6 md:grid-cols-3">
+      <article
+        v-for="(skill, i) in skills" :key="skill.title"
+        class="reveal rounded-3xl border border-white/10 bg-white/[0.045] p-8 backdrop-blur-md transition duration-500 hover:-translate-y-1.5 hover:border-lav-300/40 hover:bg-white/[0.07]"
+        :style="{ transitionDelay: `${i * 0.08}s` }"
+      >
+        <span class="font-display text-sm font-bold text-lav-300/70">0{{ i + 1 }}</span>
+        <h3 class="mt-4 font-display text-lg font-semibold text-white">{{ skill.title }}</h3>
+        <p class="mt-3 text-[15px] leading-relaxed text-slate-300">{{ skill.desc }}</p>
+      </article>
+    </div>
+  </section>
 </template>
