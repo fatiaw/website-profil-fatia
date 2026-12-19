@@ -1,5 +1,6 @@
 <template>
   <div>
+    <AuroraBackground />
     <AppHeader />
     <main class="container">
       <slot />
