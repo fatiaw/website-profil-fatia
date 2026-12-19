@@ -22,6 +22,29 @@ const stars = Array.from({ length: 220 }, (_, i) => {
   <div class="sky-layer" aria-hidden="true">
     <div class="sky-mist" />
     <svg class="sky-stars" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="meteor-streak" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#d8bfe8" stop-opacity="0" />
+          <stop offset="0.78" stop-color="#d8bfe8" stop-opacity="0.7" />
+          <stop offset="1" stop-color="#ffffff" stop-opacity="1" />
+        </linearGradient>
+      </defs>
+      <!-- Meteor Referensi 1: garis runcing lavender, tanpa bola kepala,
+           tanpa debu partikel. Jatuh pelan melengkung (gravitasi: awal
+           pelan, makin cepat), jarang: satu tiap 14 detik. -->
+      <g class="sky-meteor" opacity="0">
+        <polygon points="0,8.5 252,5.5 300,9 252,12.5 0,9.5" fill="url(#meteor-streak)" />
+        <animateMotion
+          dur="14s" begin="3s" repeatCount="indefinite" rotate="auto"
+          path="M 1350 60 Q 950 180 420 520"
+          keyPoints="0;1;1" keyTimes="0;0.2;1" calcMode="spline"
+          keySplines="0.5 0.05 0.8 0.45;0 0 1 1"
+        />
+        <animate
+          attributeName="opacity" dur="14s" begin="3s" repeatCount="indefinite"
+          values="0;1;1;0;0" keyTimes="0;0.02;0.16;0.2;1"
+        />
+      </g>
       <circle
         v-for="(s, i) in stars" :key="i"
         class="sky-star"

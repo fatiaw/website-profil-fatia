@@ -131,8 +131,11 @@ body {
   from { transform: rotate(-2.5deg); }
   to { transform: rotate(2.5deg); }
 }
+/* Meteor garis runcing lavender: pendar halus, tanpa bola kepala */
+.sky-meteor { filter: drop-shadow(0 0 7px rgba(216, 191, 232, .85)); }
 @media (prefers-reduced-motion: reduce) {
   .sky-star, .orbit-rings .orbit-spin, .orbit-rings .orbit-ellipse { animation: none; }
+  .sky-meteor { display: none; }
 }
 
 html, body { overflow-x: clip; }
