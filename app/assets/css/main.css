@@ -31,8 +31,12 @@ body {
 .page-enter-from { opacity: 0; transform: translateY(14px); }
 .page-leave-to { opacity: 0; transform: translateY(-8px); }
 
-/* Reveal halus saat scroll */
-.reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s cubic-bezier(.22,1,.36,1), transform .8s cubic-bezier(.22,1,.36,1); }
+/* Reveal halus saat scroll.
+   Konten tampil secara default; hanya disembunyikan bila plugin reveal
+   benar-benar jalan (html.reveal-ready), supaya konten tidak pernah
+   hilang permanen saat navigasi bolak-balik antar halaman. */
+.reveal { transition: opacity .8s cubic-bezier(.22,1,.36,1), transform .8s cubic-bezier(.22,1,.36,1); }
+html.reveal-ready .reveal:not(.is-visible) { opacity: 0; transform: translateY(26px); }
 .reveal.is-visible { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
