@@ -15,21 +15,24 @@ const skills = [
       lead="Riwayat pendidikan dan bidang yang saya pelajari."
     />
 
-    <div class="reveal relative mt-16 border-l border-white/12 pl-8 sm:pl-12" style="transition-delay:.1s">
-      <span class="absolute -left-[7px] top-2 h-3.5 w-3.5 rounded-full bg-gradient-to-br from-mint-300 to-lav-300 ring-4 ring-night-950" />
-      <p class="text-xs font-semibold uppercase tracking-[0.24em] text-mint-300">Sedang berjalan</p>
-      <h2 class="mt-3 font-display text-2xl font-semibold text-white sm:text-3xl">S1 Sistem Komputer</h2>
-      <p class="mt-4 max-w-2xl leading-relaxed text-slate-300">
-        Universitas Pamulang, Kampus Serang. Fokus belajar antara lain
-        pemrograman mobile (Flutter &amp; Dart, Android), serta topik sistem
-        dan jaringan komputer.
-      </p>
-    </div>
+    <div class="relative mt-16 space-y-14 border-l border-white/12 pl-8 sm:pl-12">
+      <div class="reveal relative" style="transition-delay:.1s">
+        <span class="absolute -left-[39px] top-2 h-3.5 w-3.5 rounded-full bg-gradient-to-br from-blush-300 to-lav-300 ring-4 ring-night-950 sm:-left-[55px]" />
+        <p class="text-xs font-semibold uppercase tracking-[0.24em] text-blush-300">Pendidikan sebelumnya · Lulus 2021</p>
+        <h2 class="mt-3 font-display text-2xl font-semibold text-white sm:text-3xl">SMK Kesehatan Husada Pratama</h2>
+        <p class="mt-4 max-w-2xl leading-relaxed text-slate-300">Jurusan Keperawatan.</p>
+      </div>
 
-    <div class="reveal mt-14 rounded-3xl border border-dashed border-white/20 bg-white/[0.03] p-8 text-[15px] leading-relaxed text-slate-400 backdrop-blur-md">
-      <strong class="text-slate-200">Diisi nanti:</strong> riwayat pendidikan sebelumnya (SMA/SMK dan
-      seterusnya), tahun masuk, prestasi, sertifikasi, atau pelatihan yang
-      pernah diikuti.
+      <div class="reveal relative" style="transition-delay:.18s">
+        <span class="absolute -left-[39px] top-2 h-3.5 w-3.5 rounded-full bg-gradient-to-br from-mint-300 to-lav-300 ring-4 ring-night-950 sm:-left-[55px]" />
+        <p class="text-xs font-semibold uppercase tracking-[0.24em] text-mint-300">Sedang berjalan · Masuk 2022</p>
+        <h2 class="mt-3 font-display text-2xl font-semibold text-white sm:text-3xl">S1 Sistem Komputer</h2>
+        <p class="mt-4 max-w-2xl leading-relaxed text-slate-300">
+          Universitas Pamulang, Kampus Serang. Fokus belajar antara lain
+          pemrograman mobile (Flutter &amp; Dart, Android), serta topik sistem
+          dan jaringan komputer.
+        </p>
+      </div>
     </div>
 
     <h2 class="reveal mt-20 font-display text-3xl font-bold tracking-tight text-white">Keahlian yang dipelajari</h2>
