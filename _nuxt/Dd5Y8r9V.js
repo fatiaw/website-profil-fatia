@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{D as e,I as t,T as n,_ as r,f as i,m as a}from"#entry";import{n as o,t as s}from"./BuW2iCg2.js";var c={},l={class:`container`},u={class:`site-footer`},d={class:`container`},f=s(c,[[`render`,function(s,c){return n(),a(`div`,null,[r(o),i(`main`,l,[e(s.$slots,`default`)]),i(`footer`,u,[i(`div`,d,` © `+t(new Date().getFullYear())+` Fatia Oktaviani · Dibuat dengan Nuxt.js `,1)])])}]]);export{f as default};
