@@ -59,8 +59,8 @@ const fragmentShader = /* glsl */ `
     vec3 lav = vec3(0.55, 0.44, 0.82);
     vec3 mint = vec3(0.42, 0.80, 0.62);
     vec3 blush = vec3(0.85, 0.56, 0.72);
-    col += lav * pow(mist, 2.2) * 0.34 * topFade;
-    col += mint * pow(mist2, 2.6) * 0.20 * topFade;
+    col += lav * pow(mist, 2.2) * 0.42 * topFade;
+    col += mint * pow(mist2, 2.6) * 0.26 * topFade;
     col += blush * pow(fbm(vec2(uv.x * 0.9 + 9.2, uv.y * 1.5 - t)), 3.0) * 0.16 * topFade;
 
     // Vignette sangat lembut
@@ -78,8 +78,8 @@ function onMouse(e) {
 function positionOrbit() {
   if (!orbit) return
   const wide = window.innerWidth > 900
-  orbit.position.set(wide ? 3.35 : 1.9, wide ? 0.85 : 2.5, -0.5)
-  orbit.scale.setScalar(wide ? 1 : 0.58)
+  orbit.position.set(wide ? 2.95 : 1.7, wide ? 1.05 : 2.6, -0.5)
+  orbit.scale.setScalar(wide ? 0.78 : 0.5)
 }
 function onResize() {
   if (!renderer) return
@@ -135,7 +135,7 @@ onMounted(() => {
   starGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3))
   starGeo.setAttribute('color', new THREE.BufferAttribute(col, 3))
   stars = new THREE.Points(starGeo, new THREE.PointsMaterial({
-    size: 0.045, vertexColors: true, transparent: true, opacity: 0.95,
+    size: 0.065, vertexColors: true, transparent: true, opacity: 0.95,
     depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true,
   }))
   scene.add(stars)
@@ -148,14 +148,14 @@ onMounted(() => {
   })
   ;[1.55, 1.85, 2.18].forEach((r, i) => {
     const ring = new THREE.Mesh(
-      new THREE.TorusGeometry(r, 0.008, 8, 240),
-      ringMat(0xb894e6, 0.5 - i * 0.09),
+      new THREE.TorusGeometry(r, 0.013, 8, 240),
+      ringMat(0xc9aef2, 0.9 - i * 0.16),
     )
     orbit.add(ring)
   })
   const ellipse = new THREE.Mesh(
-    new THREE.TorusGeometry(2.65, 0.007, 8, 260),
-    ringMat(0x8fd8b4, 0.42),
+    new THREE.TorusGeometry(2.65, 0.011, 8, 260),
+    ringMat(0x8fd8b4, 0.7),
   )
   ellipse.scale.set(1, 0.34, 1)
   ellipse.rotation.z = -0.06
@@ -213,7 +213,7 @@ onBeforeUnmount(() => {
 <template>
   <canvas
     ref="canvas"
-    class="pointer-events-none fixed inset-0 -z-10 h-full w-full"
+    class="pointer-events-none fixed inset-0 z-0 h-full w-full"
     aria-hidden="true"
   />
 </template>

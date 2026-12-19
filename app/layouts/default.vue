@@ -2,10 +2,10 @@
   <div class="relative flex min-h-screen flex-col">
     <AuroraBackground />
     <AppHeader />
-    <main class="relative flex-1">
+    <main class="relative z-10 flex-1">
       <slot />
     </main>
-    <footer class="relative border-t border-white/10 bg-night-950/60 backdrop-blur-xl">
+    <footer class="relative z-10 border-t border-white/10 bg-night-950/60 backdrop-blur-xl">
       <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 py-10 text-sm text-slate-400 sm:flex-row sm:px-8">
         <p>© {{ new Date().getFullYear() }} Fatia Oktaviani</p>
         <p class="flex items-center gap-2">

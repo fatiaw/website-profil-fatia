@@ -13,7 +13,6 @@ function runBar() {
     if (progress.value >= 100) {
       progress.value = 100
       clearInterval(timer)
-      setTimeout(() => { showBar.value = false }, 350)
     }
   }, 140)
 }

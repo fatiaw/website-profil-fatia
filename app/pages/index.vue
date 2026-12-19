@@ -29,30 +29,30 @@ const highlights = [
 <template>
   <!-- Hero tema rancangan: langit malam, kabut aurora lembut, cincin orbit -->
   <section class="relative">
-    <div class="mx-auto w-full max-w-6xl px-5 pb-14 pt-36 sm:px-8 sm:pt-40">
+    <div class="mx-auto w-full max-w-6xl px-5 pb-16 pt-40 sm:px-8 sm:pt-48">
       <div class="max-w-3xl">
         <p class="reveal flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.32em] text-lav-200">
           <span class="h-px w-12 bg-mint-300" />
           Halo, saya
         </p>
-        <h1 class="reveal mt-6 font-display text-5xl font-extrabold leading-[1.02] tracking-tight text-white sm:text-7xl lg:text-8xl" style="transition-delay:.08s">
+        <h1 class="reveal mt-6 font-display text-6xl font-extrabold leading-[0.98] tracking-tight text-white sm:text-7xl lg:text-[6.2rem]" style="transition-delay:.08s">
           Fatia<br>
           <span class="text-lav-300">Oktaviani</span>
         </h1>
-        <p class="reveal mt-6 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg" style="transition-delay:.16s">
+        <p class="reveal mt-5 max-w-xl text-[17px] leading-relaxed text-slate-300" style="transition-delay:.16s">
           Mahasiswa Sistem Komputer · Mobile Developer<br>
           Founder Sketch Dev Studio — game mobile &amp; konten animasi.
         </p>
-        <div class="reveal mt-10 flex flex-wrap gap-4" style="transition-delay:.24s">
+        <div class="reveal mt-8 flex flex-wrap gap-4" style="transition-delay:.24s">
           <NuxtLink
             to="/portofolio"
-            class="rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-night-950 shadow-lg shadow-lav-400/25 transition hover:-translate-y-0.5 hover:shadow-xl hover:shadow-lav-400/35"
+            class="rounded-full bg-white px-8 py-4 text-[15px] font-semibold text-night-950 shadow-lg shadow-lav-400/25 transition hover:-translate-y-0.5 hover:shadow-xl hover:shadow-lav-400/35"
           >
             Lihat Portofolio
           </NuxtLink>
           <a
             href="https://sketchdev.my.id" target="_blank" rel="noopener"
-            class="rounded-full px-7 py-3.5 text-sm font-semibold text-white ring-1 ring-white/35 backdrop-blur transition hover:-translate-y-0.5 hover:bg-white/10"
+            class="rounded-full px-8 py-4 text-[15px] font-semibold text-white ring-1 ring-white/35 backdrop-blur transition hover:-translate-y-0.5 hover:bg-white/10"
           >
             Sketch Dev Studio
           </a>
@@ -66,21 +66,17 @@ const highlights = [
     <div class="grid gap-6 md:grid-cols-3">
       <article
         v-for="(item, i) in highlights" :key="item.title"
-        class="reveal group relative overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.04] p-8 backdrop-blur-md transition duration-500 hover:-translate-y-1.5 hover:border-lav-300/40 hover:bg-white/[0.06]"
+        class="reveal group relative rounded-[1.6rem] border border-white/10 bg-white/[0.04] p-7 backdrop-blur-md transition duration-500 hover:-translate-y-1.5 hover:border-lav-300/40 hover:bg-white/[0.06]"
         :style="{ transitionDelay: `${i * 0.08}s` }"
       >
         <span
-          class="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full opacity-25 blur-2xl"
+          class="pointer-events-none absolute -right-7 -top-12 h-36 w-36 rounded-full opacity-[0.16]"
           :class="i === 0 ? 'bg-mint-300' : i === 1 ? 'bg-lav-300' : 'bg-blush-300'"
           aria-hidden="true"
         />
         <span class="inline-block rounded-full bg-lav-300/15 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-lav-200 ring-1 ring-lav-300/25">{{ item.tag }}</span>
-        <h3 class="mt-6 font-display text-xl font-semibold text-white">{{ item.title }}</h3>
-        <p class="mt-3 text-[15px] leading-relaxed text-slate-300">{{ item.desc }}</p>
-        <NuxtLink :to="item.to" class="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-mint-300 transition group-hover:gap-3">
-          {{ item.label }}
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12h16m0 0-6-6m6 6-6 6" /></svg>
-        </NuxtLink>
+        <h3 class="relative mt-5 font-display text-xl font-semibold text-white">{{ item.title }}</h3>
+        <p class="relative mt-2.5 text-[15px] leading-relaxed text-slate-300">{{ item.desc }}</p>
       </article>
     </div>
   </section>
