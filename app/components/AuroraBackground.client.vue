@@ -4,6 +4,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 
 const canvas = ref(null)
 let renderer, scene, camera, raf, skyMat, stars, knot, ringObj
+let meteors = [], nextMeteorAt = 1.4
 let mouseX = 0, mouseY = 0, camX = 0, camY = 0
 const reduced = typeof window !== 'undefined'
   && window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -81,6 +82,120 @@ const fragmentShader = /* glsl */ `
     gl_FragColor = vec4(col, 1.0);
   }
 `
+
+
+// Komet/meteor: kepala bercahaya + ekor gradasi memudar warna aurora,
+// melesat diagonal sesekali (acak), halus dan tidak terus-menerus.
+const meteorPalette = [0xa8e6c5, 0xd3bdf0, 0xf2b8d0, 0xffffff, 0x9fd8e8]
+function makeGlowTexture() {
+  const c = document.createElement('canvas')
+  c.width = c.height = 128
+  const ctx = c.getContext('2d')
+  const g = ctx.createRadialGradient(64, 64, 0, 64, 64, 64)
+  g.addColorStop(0, 'rgba(255,255,255,1)')
+  g.addColorStop(0.25, 'rgba(255,255,255,0.75)')
+  g.addColorStop(0.6, 'rgba(255,255,255,0.18)')
+  g.addColorStop(1, 'rgba(255,255,255,0)')
+  ctx.fillStyle = g
+  ctx.fillRect(0, 0, 128, 128)
+  return new THREE.CanvasTexture(c)
+}
+function createMeteor(glowTex) {
+  const group = new THREE.Group()
+  const tailMat = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    uniforms: {
+      uColor: { value: new THREE.Color(0xa8e6c5) },
+      uOpacity: { value: 0 },
+    },
+    vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    fragmentShader: [
+      'varying vec2 vUv;',
+      'uniform vec3 uColor;',
+      'uniform float uOpacity;',
+      'void main(){',
+      '  float along = pow(vUv.x, 2.4);',
+      '  float across = sin(vUv.y * 3.14159);',
+      '  float a = along * pow(across, 1.6) * uOpacity;',
+      '  vec3 col = mix(uColor, vec3(1.0), pow(vUv.x, 6.0) * 0.7);',
+      '  gl_FragColor = vec4(col, a);',
+      '}',
+    ].join('\n'),
+  })
+  const tailGeo = new THREE.PlaneGeometry(1, 1)
+  tailGeo.translate(-0.5, 0, 0) // kepala di titik asal, ekor memanjang ke -x
+  const tail = new THREE.Mesh(tailGeo, tailMat)
+  group.add(tail)
+  const headMat = new THREE.SpriteMaterial({
+    map: glowTex, transparent: true, opacity: 0,
+    depthWrite: false, blending: THREE.AdditiveBlending,
+  })
+  const head = new THREE.Sprite(headMat)
+  group.add(head)
+  group.visible = false
+  return {
+    group, tail, tailMat, head, headMat,
+    active: false, life: 0, maxLife: 1,
+    vx: 0, vy: 0,
+  }
+}
+function spawnMeteor(m) {
+  const dir = Math.random() < 0.72 ? -1 : 1 // kebanyakan melesat ke kiri-bawah
+  const speed = 7.5 + Math.random() * 5.5
+  const angle = (0.32 + Math.random() * 0.3) // kemiringan turun
+  m.vx = dir * speed * Math.cos(angle)
+  m.vy = -speed * Math.sin(angle)
+  m.group.position.set(
+    dir < 0 ? 4 + Math.random() * 9 : -4 - Math.random() * 9,
+    2.6 + Math.random() * 3.8,
+    -3.5 - Math.random() * 6,
+  )
+  m.group.rotation.z = Math.atan2(m.vy, m.vx)
+  const len = 2.6 + Math.random() * 2.4
+  const wid = 0.1 + Math.random() * 0.09
+  m.tail.scale.set(len, wid, 1)
+  const headSize = 0.42 + Math.random() * 0.3
+  m.head.scale.set(headSize, headSize, 1)
+  const color = new THREE.Color(meteorPalette[(Math.random() * meteorPalette.length) | 0])
+  m.tailMat.uniforms.uColor.value.copy(color)
+  m.headMat.color.copy(color).lerp(new THREE.Color(0xffffff), 0.45)
+  m.life = 0
+  m.maxLife = 0.95 + Math.random() * 0.55
+  m.active = true
+  m.group.visible = true
+}
+function updateMeteors(t, dt) {
+  if (t >= nextMeteorAt) {
+    const idle = meteors.filter(m => !m.active)
+    if (idle.length) {
+      spawnMeteor(idle[0])
+      if (idle.length > 1 && Math.random() < 0.22) {
+        // sesekali dua meteor berurutan
+        setTimeout(() => { if (!idle[1].active && !document.hidden) spawnMeteor(idle[1]) }, 260)
+      }
+    }
+    nextMeteorAt = t + 2.8 + Math.random() * 4.7
+  }
+  for (const m of meteors) {
+    if (!m.active) continue
+    m.life += dt
+    const k = m.life / m.maxLife
+    if (k >= 1) {
+      m.active = false
+      m.group.visible = false
+      m.tailMat.uniforms.uOpacity.value = 0
+      m.headMat.opacity = 0
+      continue
+    }
+    m.group.position.x += m.vx * dt
+    m.group.position.y += m.vy * dt
+    const fadeIn = Math.min(k / 0.14, 1)
+    const fadeOut = 1 - Math.max(0, (k - 0.62) / 0.38)
+    const env = fadeIn * fadeOut
+    m.tailMat.uniforms.uOpacity.value = env * 0.85
+    m.headMat.opacity = env
+  }
+}
 
 function onMouse(e) {
   mouseX = (e.clientX / window.innerWidth - 0.5) * 2
@@ -160,6 +275,11 @@ onMounted(() => {
   }))
   scene.add(stars)
 
+  // Pool meteor (tidak tampil pada reduced-motion karena tick tidak jalan)
+  const glowTex = makeGlowTexture()
+  meteors = Array.from({ length: 5 }, () => createMeteor(glowTex))
+  meteors.forEach(m => scene.add(m.group))
+
   // Objek hero: torus knot kaca iridescent + cincin orbit tipis
   knot = new THREE.Mesh(
     new THREE.TorusKnotGeometry(1.05, 0.34, 260, 40),
@@ -202,7 +322,8 @@ onMounted(() => {
   const tick = () => {
     raf = requestAnimationFrame(tick)
     if (hidden) return
-    const t = clock.getElapsedTime()
+    const dt = Math.min(clock.getDelta(), 0.05)
+    const t = clock.elapsedTime
     skyMat.uniforms.uTime.value = t
     // Parallax kamera ter-easing lembut
     camX += (mouseX * 0.55 - camX) * 0.035
@@ -216,6 +337,7 @@ onMounted(() => {
     knot.position.y += Math.sin(t * 0.8) * 0.0016
     ringObj.rotation.z = t * 0.12
     stars.rotation.y = t * 0.004
+    updateMeteors(t, dt)
     renderer.render(scene, camera)
   }
   if (reduced) {
@@ -233,7 +355,7 @@ onBeforeUnmount(() => {
   canvas.value?._cleanupVis?.()
   scene?.traverse((o) => {
     o.geometry?.dispose()
-    if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => m.dispose())
+    if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => { m.map?.dispose(); m.dispose() })
   })
   renderer?.dispose()
 })
