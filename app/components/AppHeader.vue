@@ -33,7 +33,7 @@ const links = [
   <header class="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-night-950/55 backdrop-blur-xl">
     <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
       <NuxtLink to="/" class="flex items-center gap-3">
-        <span class="grid h-9 w-9 place-items-center rounded-full bg-gradient-to-br from-mint-300 via-lav-300 to-blush-300 font-display text-xs font-bold text-night-950">FO</span>
+        <span class="grid h-9 w-9 place-items-center rounded-full bg-lav-300 font-display text-xs font-bold text-night-950">FO</span>
         <span class="font-display text-[15px] font-semibold tracking-wide text-white">Fatia Oktaviani</span>
       </NuxtLink>
       <nav class="hidden items-center gap-1 md:flex" aria-label="Navigasi utama">

@@ -12,14 +12,14 @@ const highlights = [
   {
     tag: 'Pekerjaan',
     title: 'Sketch Dev Studio',
-    desc: 'Mengembangkan game mobile hand-drawn, di antaranya Letter Rain dan Letter Snake.',
+    desc: 'Game hand-drawn: Letter Rain & Letter Snake.',
     to: '/pekerjaan',
     label: 'Selengkapnya',
   },
   {
     tag: 'Konten',
     title: 'Peta Pengetahuan',
-    desc: 'Animasi pengetahuan umum “Kenapa? Kok bisa?” di Instagram dan Facebook.',
+    desc: 'Animasi “Kenapa? Kok bisa?” di IG & Facebook.',
     to: '/portofolio',
     label: 'Lihat karya',
   },
@@ -27,22 +27,21 @@ const highlights = [
 </script>
 
 <template>
-  <!-- Hero full layar: lukisan aurora -->
-  <section class="hero-painting relative flex min-h-svh items-center">
-    <div class="mx-auto w-full max-w-6xl px-5 pb-24 pt-36 sm:px-8">
+  <!-- Hero tema rancangan: langit malam, kabut aurora lembut, cincin orbit -->
+  <section class="relative">
+    <div class="mx-auto w-full max-w-6xl px-5 pb-14 pt-36 sm:px-8 sm:pt-40">
       <div class="max-w-3xl">
         <p class="reveal flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.32em] text-lav-200">
-          <span class="h-px w-12 bg-gradient-to-r from-mint-300 to-blush-300" />
+          <span class="h-px w-12 bg-mint-300" />
           Halo, saya
         </p>
         <h1 class="reveal mt-6 font-display text-5xl font-extrabold leading-[1.02] tracking-tight text-white sm:text-7xl lg:text-8xl" style="transition-delay:.08s">
           Fatia<br>
-          <span class="bg-gradient-to-r from-mint-300 via-lav-300 to-blush-300 bg-clip-text text-transparent">Oktaviani</span>
+          <span class="text-lav-300">Oktaviani</span>
         </h1>
-        <p class="reveal mt-7 max-w-xl text-base leading-relaxed text-slate-200 sm:text-lg" style="transition-delay:.16s">
-          Mahasiswa Sistem Komputer di Universitas Pamulang Kampus Serang,
-          mobile developer, dan founder Sketch Dev Studio. Saya membuat game
-          mobile dan konten animasi pengetahuan umum.
+        <p class="reveal mt-6 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg" style="transition-delay:.16s">
+          Mahasiswa Sistem Komputer · Mobile Developer<br>
+          Founder Sketch Dev Studio — game mobile &amp; konten animasi.
         </p>
         <div class="reveal mt-10 flex flex-wrap gap-4" style="transition-delay:.24s">
           <NuxtLink
@@ -60,22 +59,21 @@ const highlights = [
         </div>
       </div>
     </div>
-    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 text-slate-300/80" aria-hidden="true">
-      <svg class="animate-bounce" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v16m0 0 6-6m-6 6-6-6" /></svg>
-    </div>
   </section>
 
-  <section class="mx-auto max-w-6xl px-5 py-24 sm:px-8">
-    <div class="reveal flex items-end justify-between gap-6">
-      <h2 class="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">Sekilas tentang saya</h2>
-      <span class="hidden h-px flex-1 bg-white/10 sm:block" />
-    </div>
-    <div class="mt-12 grid gap-6 md:grid-cols-3">
+  <section class="mx-auto max-w-6xl px-5 pb-20 sm:px-8">
+    <h2 class="sr-only">Sekilas tentang saya</h2>
+    <div class="grid gap-6 md:grid-cols-3">
       <article
         v-for="(item, i) in highlights" :key="item.title"
-        class="reveal group rounded-3xl border border-white/10 bg-white/[0.045] p-8 backdrop-blur-md transition duration-500 hover:-translate-y-1.5 hover:border-lav-300/40 hover:bg-white/[0.07]"
+        class="reveal group relative overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.04] p-8 backdrop-blur-md transition duration-500 hover:-translate-y-1.5 hover:border-lav-300/40 hover:bg-white/[0.06]"
         :style="{ transitionDelay: `${i * 0.08}s` }"
       >
+        <span
+          class="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full opacity-25 blur-2xl"
+          :class="i === 0 ? 'bg-mint-300' : i === 1 ? 'bg-lav-300' : 'bg-blush-300'"
+          aria-hidden="true"
+        />
         <span class="inline-block rounded-full bg-lav-300/15 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-lav-200 ring-1 ring-lav-300/25">{{ item.tag }}</span>
         <h3 class="mt-6 font-display text-xl font-semibold text-white">{{ item.title }}</h3>
         <p class="mt-3 text-[15px] leading-relaxed text-slate-300">{{ item.desc }}</p>
