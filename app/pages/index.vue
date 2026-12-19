@@ -11,8 +11,8 @@ const highlights = [
   },
   {
     tag: 'Pekerjaan',
-    title: 'Sketch Dev Studio',
-    desc: 'Game hand-drawn: Letter Rain & Letter Snake.',
+    title: 'Mobile Developer',
+    desc: 'Mengembangkan game dan aplikasi mobile.',
     to: '/pekerjaan',
     label: 'Selengkapnya',
   },
@@ -42,7 +42,7 @@ const highlights = [
         </h1>
         <p class="reveal mt-5 max-w-xl text-[17px] leading-relaxed text-slate-300" style="transition-delay:.16s">
           Mahasiswa Sistem Komputer · Mobile Developer<br>
-          Founder Sketch Dev Studio — game mobile &amp; konten animasi.
+          Membuat game mobile &amp; konten edukasi animasi.
         </p>
         <div class="reveal mt-8 flex flex-wrap gap-4" style="transition-delay:.24s">
           <NuxtLink
@@ -51,12 +51,12 @@ const highlights = [
           >
             Lihat Portofolio
           </NuxtLink>
-          <a
-            href="https://sketchdev.my.id" target="_blank" rel="noopener"
+          <NuxtLink
+            to="/hobi"
             class="rounded-full px-8 py-4 text-[15px] font-semibold text-white ring-1 ring-white/35 backdrop-blur transition hover:-translate-y-0.5 hover:bg-white/10"
           >
-            Sketch Dev Studio
-          </a>
+            Hobi Saya
+          </NuxtLink>
         </div>
       </div>
     </div>
@@ -87,15 +87,7 @@ const highlights = [
       <h2 class="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">Temukan saya</h2>
       <span class="hidden h-px flex-1 bg-white/10 sm:block" />
     </div>
-    <div class="mt-12 grid gap-6 md:grid-cols-3">
-      <article class="reveal rounded-3xl border border-white/10 bg-white/[0.045] p-8 backdrop-blur-md transition duration-500 hover:-translate-y-1.5 hover:border-mint-300/40">
-        <h3 class="font-display text-lg font-semibold text-white">Sketch Dev Studio</h3>
-        <p class="mt-3 text-[15px] leading-relaxed text-slate-300">
-          Website:
-          <a href="https://sketchdev.my.id" target="_blank" rel="noopener" class="font-medium text-mint-300 underline-offset-4 hover:underline">sketchdev.my.id</a><br>
-          Instagram: @sketch.dev.studio
-        </p>
-      </article>
+    <div class="mt-12 grid gap-6 md:grid-cols-2">
       <article class="reveal rounded-3xl border border-white/10 bg-white/[0.045] p-8 backdrop-blur-md transition duration-500 hover:-translate-y-1.5 hover:border-blush-300/40" style="transition-delay:.08s">
         <h3 class="font-display text-lg font-semibold text-white">Peta Pengetahuan</h3>
         <p class="mt-3 text-[15px] leading-relaxed text-slate-300">

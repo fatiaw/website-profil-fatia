@@ -20,7 +20,7 @@ export default defineNuxtConfig({
         {
           name: 'description',
           content:
-            'Website profil Fatia Oktaviani — mahasiswa Sistem Komputer, mobile developer, dan founder Sketch Dev Studio.',
+            'Website profil Fatia Oktaviani — mahasiswa Sistem Komputer, mobile developer.',
         },
       ],
       link: [

@@ -2,22 +2,6 @@
 useHead({ title: 'Portofolio — Fatia Oktaviani' })
 
 const projects = [
-  {
-    tag: 'Game Mobile · Rilis',
-    title: 'Letter Rain',
-    desc: 'Game mobile hand-drawn dari Sketch Dev Studio, sudah rilis di Google Play Store.',
-    link: 'https://sketchdev.my.id',
-    linkLabel: 'Lihat di Sketch Dev Studio',
-    featured: true,
-  },
-  {
-    tag: 'Game Mobile · Closed Testing',
-    title: 'Letter Snake',
-    desc: 'Game ular kata bergaya sketsa pensil, saat ini dalam tahap closed testing.',
-    link: 'https://sketchdev.my.id',
-    linkLabel: 'Lihat di Sketch Dev Studio',
-    featured: true,
-  },
   { tag: 'Web Game', title: 'Tile Sketsa', desc: 'Game mencocokkan ubin bertema sketsa alat tulis.' },
   { tag: 'Web Game', title: 'Tebak Angka', desc: 'Game web tebak angka.' },
   { tag: 'Web Game', title: 'Benang Kusut', desc: 'Game web puzzle benang kusut.' },

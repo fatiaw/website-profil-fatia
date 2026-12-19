@@ -11,7 +11,7 @@
         <p>© {{ new Date().getFullYear() }} Fatia Oktaviani</p>
         <p class="flex items-center gap-2">
           <span class="h-1.5 w-1.5 rounded-full bg-mint-300" />
-          Sketch Dev Studio · Peta Pengetahuan
+          Peta Pengetahuan
         </p>
         <p>
           <a href="mailto:fatiaoktaviani777@gmail.com" class="font-medium text-lav-300 underline-offset-4 hover:underline">fatiaoktaviani777@gmail.com</a>

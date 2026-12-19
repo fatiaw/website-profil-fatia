@@ -4,13 +4,11 @@ const hobbies = [
   {
     tag: 'Teknologi & AI',
     title: 'Belajar teknologi baru dan AI',
-    desc: 'Saya senang mengikuti perkembangan teknologi dan kecerdasan buatan, lalu mencoba menerapkannya langsung — misalnya saat mengembangkan game di Sketch Dev Studio dan mengerjakan proyek-proyek kuliah.',
     accent: 'mint',
   },
   {
     tag: 'Konten Edukasi',
     title: 'Membuat konten edukasi animasi',
-    desc: 'Saya suka membuat video animasi pengetahuan umum bergaya “Kenapa? Kok bisa?” lewat Peta Pengetahuan, mengubah hal-hal yang bikin penasaran jadi tontonan singkat yang mudah dipahami.',
     accent: 'blush',
   },
 ]
@@ -42,7 +40,6 @@ const hobbies = [
             : 'bg-blush-300/15 text-blush-300 ring-blush-300/25'"
         >{{ hobby.tag }}</span>
         <h3 class="relative mt-6 font-display text-xl font-semibold text-white sm:text-2xl">{{ hobby.title }}</h3>
-        <p class="relative mt-3 text-[15px] leading-relaxed text-slate-300">{{ hobby.desc }}</p>
       </article>
     </div>
   </section>
