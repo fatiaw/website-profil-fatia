@@ -1,6 +1,7 @@
 <template>
   <div class="relative flex min-h-screen flex-col">
     <AuroraBackground />
+    <SkyLayer />
     <AppHeader />
     <main class="relative z-10 flex-1">
       <slot />

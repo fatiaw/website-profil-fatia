@@ -28,8 +28,9 @@ const highlights = [
 
 <template>
   <!-- Hero tema rancangan: langit malam, kabut aurora lembut, cincin orbit -->
-  <section class="relative">
-    <div class="mx-auto w-full max-w-6xl px-5 pb-16 pt-40 sm:px-8 sm:pt-48">
+  <section class="relative overflow-visible">
+    <OrbitRings class="pointer-events-none absolute -right-24 top-16 w-[34rem] max-w-none opacity-90 sm:-right-10 lg:right-[2%] lg:top-20 lg:w-[40rem]" />
+    <div class="relative mx-auto w-full max-w-6xl px-5 pb-16 pt-40 sm:px-8 sm:pt-48">
       <div class="max-w-3xl">
         <p class="reveal flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.32em] text-lav-200">
           <span class="h-px w-12 bg-mint-300" />
