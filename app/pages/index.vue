@@ -3,7 +3,7 @@ useHead({ title: 'Fatia Oktaviani — Beranda' })
 </script>
 
 <template>
-  <section class="hero">
+  <section class="hero-banner"><div class="hero">
     <div class="avatar" aria-hidden="true">FO</div>
     <div class="hero-text">
       <span class="eyebrow">Halo, saya</span>
@@ -19,6 +19,7 @@ useHead({ title: 'Fatia Oktaviani — Beranda' })
           Sketch Dev Studio
         </a>
       </div>
+    </div>
     </div>
   </section>
 
