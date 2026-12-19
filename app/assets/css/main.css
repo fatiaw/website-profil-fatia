@@ -1,11 +1,11 @@
 :root {
-  --bg: #f7f8fb;
-  --surface: #ffffff;
-  --text: #17233b;
-  --muted: #5b6b82;
-  --accent: #2563eb;
-  --accent-soft: #e3ecfd;
-  --border: #e2e8f2;
+  --bg: #1E2A1E;
+  --surface: #2A3A2A;
+  --text: #EDF2EA;
+  --muted: #B9C9B4;
+  --accent: #A8BFA5;
+  --accent-soft: #33452F;
+  --border: #3E523E;
   --radius: 16px;
 }
 
@@ -14,7 +14,7 @@
 body {
   margin: 0;
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  background: var(--bg);
+  background: linear-gradient(160deg, #5F7161, #1E2A1E) fixed;
   color: var(--text);
   line-height: 1.65;
 }
@@ -27,7 +27,7 @@ a:hover { text-decoration: underline; }
 /* Navigasi */
 .site-header {
   position: sticky; top: 0; z-index: 10;
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(30, 42, 30, 0.88);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border);
 }
@@ -43,7 +43,7 @@ a:hover { text-decoration: underline; }
   padding: 7px 13px; border-radius: 999px;
 }
 .nav-links a:hover { background: var(--accent-soft); text-decoration: none; }
-.nav-links a.router-link-exact-active { background: var(--accent); color: #fff; }
+.nav-links a.router-link-exact-active { background: var(--accent); color: #22301F; }
 
 /* Konten */
 main { padding: 40px 0 64px; }
@@ -59,7 +59,7 @@ h2 { font-size: 1.4rem; margin: 36px 0 14px; }
 .hero { display: flex; gap: 32px; align-items: center; flex-wrap: wrap; }
 .avatar {
   width: 148px; height: 148px; border-radius: 50%; flex: none;
-  background: linear-gradient(135deg, var(--accent), #7c3aed);
+  background: linear-gradient(160deg, #A8BFA5, #44573F);
   color: #fff; display: grid; place-items: center;
   font-size: 3rem; font-weight: 800;
 }
@@ -67,10 +67,10 @@ h2 { font-size: 1.4rem; margin: 36px 0 14px; }
 .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
 .btn {
   display: inline-block; padding: 10px 20px; border-radius: 999px;
-  background: var(--accent); color: #fff; font-weight: 700;
+  background: var(--accent); color: #22301F; font-weight: 700;
 }
 .btn:hover { text-decoration: none; opacity: 0.9; }
-.btn.ghost { background: var(--surface); color: var(--accent); border: 1.5px solid var(--accent); }
+.btn.ghost { background: transparent; color: var(--accent); border: 1.5px solid var(--accent); }
 
 .grid {
   display: grid; gap: 18px; margin-top: 20px;
@@ -101,7 +101,7 @@ h2 { font-size: 1.4rem; margin: 36px 0 14px; }
 .timeline p { margin: 6px 0 0; color: var(--muted); }
 
 .placeholder {
-  border: 1.5px dashed #b6c4da; background: #fbfcfe; color: var(--muted);
+  border: 1.5px dashed #5F7161; background: rgba(42,58,42,.6); color: var(--muted);
   border-radius: var(--radius); padding: 20px 22px; margin-top: 18px;
 }
 
