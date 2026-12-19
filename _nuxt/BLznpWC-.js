@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{E as e,N as t,_ as n,f as r,m as i,t as a,w as o}from"#entry";import{t as s}from"./DI-vafm0.js";var c={},l={class:`container`},u={class:`site-footer`},d={class:`container`},f=a(c,[[`render`,function(a,c){return o(),i(`div`,null,[n(s),r(`main`,l,[e(a.$slots,`default`)]),r(`footer`,u,[r(`div`,d,` © `+t(new Date().getFullYear())+` Fatia Oktaviani · Dibuat dengan Nuxt.js `,1)])])}]]);export{f as default};
