@@ -25,6 +25,10 @@
       </radialGradient>
     </defs>
 
+    <!-- Lapisan parallax cincin: gerak lebih terasa dari bintang/kabut.
+         Pembungkus terpisah supaya transform parallax tidak bentrok
+         dengan animasi putar tiap lingkaran di dalamnya. -->
+    <g class="parallax-orbit-rings">
     <!-- Lingkaran luar: berputar searah jarum jam, planet lavender -->
     <g class="orbit-ring orbit-ring-outer">
       <circle cx="320" cy="260" r="238" stroke="#c9aef2" stroke-opacity="0.85" stroke-width="1.6" />
@@ -45,7 +49,10 @@
       <circle cx="320" cy="418" r="7" fill="url(#orbit-dot-glow)" opacity="0.7" />
       <circle cx="320" cy="418" r="2.4" fill="#f2b8d0" />
     </g>
+    </g>
 
+    <!-- Lapisan parallax paling depan: elips mint + planetnya -->
+    <g class="parallax-orbit-front">
     <!-- Elips mint melintang + planet mengelilingi jalurnya -->
     <g class="orbit-ellipse">
       <ellipse cx="320" cy="260" rx="312" ry="86" stroke="#8fd8b4" stroke-opacity="0.75" stroke-width="1.4" />
@@ -71,5 +78,6 @@
     </g>
 
     <circle cx="320" cy="260" r="2.4" fill="#ffffff" fill-opacity="0.9" />
+    </g>
   </svg>
 </template>

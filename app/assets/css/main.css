@@ -104,24 +104,47 @@ html.reveal-ready .reveal:not(.is-visible) { opacity: 0; transform: translateY(2
   50% { transform: translateY(-7px); opacity: 1; }
 }
 
+/* Parallax langit + orbit: --parallax-x/y (-1..1) digerakkan plugin
+   parallax.client.ts dengan lerp. Tiap lapisan beda kedalaman:
+   bintang jauh gerak sedikit, kabut sedang, cincin orbit lebih
+   terasa, elips + planet paling depan. */
+:root { --parallax-x: 0; --parallax-y: 0; }
+
 /* Lapisan langit terjamin tampil (di atas canvas Three.js, di bawah konten) */
 .sky-layer {
   position: fixed; inset: 0; z-index: 1; pointer-events: none; overflow: hidden;
 }
 .sky-mist {
-  position: absolute; inset: 0;
+  position: absolute; inset: -48px;
+  transform: translate3d(calc(var(--parallax-x) * -14px), calc(var(--parallax-y) * -10px), 0);
+  will-change: transform;
   background:
     radial-gradient(ellipse 55% 38% at 22% -6%, rgba(184, 148, 230, .30), transparent 65%),
     radial-gradient(ellipse 48% 34% at 62% -10%, rgba(168, 230, 197, .18), transparent 65%),
     radial-gradient(ellipse 42% 32% at 92% 2%, rgba(242, 184, 208, .20), transparent 65%),
     radial-gradient(ellipse 70% 45% at 45% 12%, rgba(120, 95, 190, .16), transparent 70%);
 }
-.sky-stars { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sky-stars {
+  position: absolute; inset: -32px; width: calc(100% + 64px); height: calc(100% + 64px);
+  transform: translate3d(calc(var(--parallax-x) * -7px), calc(var(--parallax-y) * -5px), 0);
+  will-change: transform;
+}
 .sky-star { animation: sky-twinkle 3.4s ease-in-out infinite alternate; }
 @keyframes sky-twinkle { from { opacity: .25; } to { opacity: 1; } }
 
 /* Orbit rancangan di kanan hero: berputar kelihatan, arah bergantian */
 .orbit-rings { overflow: visible; }
+/* Lapisan parallax orbit (satuan viewBox): cincin gerak terasa,
+   elips + planet paling depan gerak paling banyak, berlawanan arah
+   mouse supaya terasa kedalamannya. */
+.orbit-rings .parallax-orbit-rings {
+  transform: translate(calc(var(--parallax-x) * -24px), calc(var(--parallax-y) * -17px));
+  will-change: transform;
+}
+.orbit-rings .parallax-orbit-front {
+  transform: translate(calc(var(--parallax-x) * -38px), calc(var(--parallax-y) * -27px));
+  will-change: transform;
+}
 .orbit-rings .orbit-ring {
   transform-origin: 320px 260px;
   animation: orbit-spin 40s linear infinite;
@@ -143,6 +166,8 @@ html.reveal-ready .reveal:not(.is-visible) { opacity: 0; transform: translateY(2
 /* Meteor garis runcing lavender: pendar halus, tanpa bola kepala */
 .sky-meteor { filter: drop-shadow(0 0 7px rgba(216, 191, 232, .85)); }
 @media (prefers-reduced-motion: reduce) {
+  .sky-mist, .sky-stars,
+  .orbit-rings .parallax-orbit-rings, .orbit-rings .parallax-orbit-front { transform: none; }
   .sky-star, .orbit-rings .orbit-ring, .orbit-rings .orbit-ellipse { animation: none; }
   .orbit-rings .orbit-planet { display: none; }
   .sky-meteor { display: none; }
