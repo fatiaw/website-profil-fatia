@@ -29,9 +29,15 @@ const highlights = [
 <template>
   <!-- Hero tema rancangan: langit malam, kabut aurora lembut, cincin orbit -->
   <section class="relative overflow-visible">
-    <OrbitRings class="pointer-events-none absolute -right-24 top-16 w-[34rem] max-w-none opacity-90 sm:-right-10 lg:right-[2%] lg:top-20 lg:w-[40rem]" />
+    <div class="pointer-events-none absolute -right-24 top-16 w-[34rem] max-w-none sm:-right-10 lg:right-[2%] lg:top-20 lg:w-[40rem]" aria-hidden="true">
+      <OrbitRings class="w-full opacity-90" />
+      <div class="hero-photo-orbit absolute left-1/2 top-1/2 hidden aspect-square w-[34%] md:block">
+        <div class="profile-photo h-full w-full rounded-full shadow-2xl shadow-lav-400/30 ring-2 ring-lav-300/80" role="img" aria-label="Foto Fatia Oktaviani" />
+      </div>
+    </div>
     <div class="relative mx-auto w-full max-w-6xl px-5 pb-16 pt-40 sm:px-8 sm:pt-48">
       <div class="max-w-3xl">
+        <div class="profile-photo reveal mb-7 h-24 w-24 rounded-full shadow-xl shadow-lav-400/25 ring-2 ring-lav-300/80 md:hidden" role="img" aria-label="Foto Fatia Oktaviani" />
         <p class="reveal flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.32em] text-lav-200">
           <span class="h-px w-12 bg-mint-300" />
           Halo, saya
