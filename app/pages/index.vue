@@ -99,14 +99,15 @@ const highlights = [
       <article class="reveal rounded-3xl border border-white/10 bg-white/[0.045] p-8 backdrop-blur-md transition duration-500 hover:-translate-y-1.5 hover:border-lav-300/40" style="transition-delay:.16s">
         <h3 class="font-display text-lg font-semibold text-white">Kontak</h3>
         <p class="mt-3 text-[15px] leading-relaxed text-slate-300">
-          Email:
-          <a href="mailto:fatiaoktaviani777@gmail.com" class="font-medium text-lav-300 underline-offset-4 hover:underline">fatiaoktaviani777@gmail.com</a>
+          Hubungi saya lewat Instagram Peta Pengetahuan.
         </p>
         <a
-          href="mailto:fatiaoktaviani777@gmail.com"
+          href="https://www.instagram.com/petapengetahuan_"
+          target="_blank"
+          rel="noopener"
           class="mt-5 inline-block rounded-full bg-white px-6 py-2.5 text-sm font-semibold text-night-950 transition hover:-translate-y-0.5"
         >
-          Kirim Email
+          Kirim Pesan
         </a>
       </article>
     </div>

@@ -13,9 +13,6 @@
           <span class="h-1.5 w-1.5 rounded-full bg-mint-300" />
           Peta Pengetahuan
         </p>
-        <p>
-          <a href="mailto:fatiaoktaviani777@gmail.com" class="font-medium text-lav-300 underline-offset-4 hover:underline">fatiaoktaviani777@gmail.com</a>
-        </p>
         <p>Nuxt · Tailwind CSS · Three.js</p>
       </div>
     </footer>
