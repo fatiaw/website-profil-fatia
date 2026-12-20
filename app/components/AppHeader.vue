@@ -32,7 +32,7 @@ const links = [
   <header class="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-night-950/55 backdrop-blur-xl">
     <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
       <NuxtLink to="/" class="flex items-center gap-3">
-        <span class="profile-photo block h-9 w-9 shrink-0 rounded-full ring-2 ring-lav-300/70" role="img" aria-label="Foto Fatia Oktaviani" />
+        <span class="profile-photo block h-11 w-11 shrink-0 rounded-full ring-2 ring-lav-300/70" role="img" aria-label="Foto Fatia Oktaviani memakai jas hitam" />
         <span class="font-display text-[15px] font-semibold tracking-wide text-white">Fatia Oktaviani</span>
       </NuxtLink>
       <nav class="hidden items-center gap-1 md:flex" aria-label="Navigasi utama">
